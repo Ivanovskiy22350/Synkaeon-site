@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Synkaeon</title>
+    <link rel="icon" href="/assets/synkaeon.png" />
+    <link rel="stylesheet" href="/admin.css" />
+    <script src="/locales.js"></script>
+  </head>
+  <body>
+    <main style="text-align: center; padding-top: 22vh">
+      <img width="220" src="/assets/s.svg" alt="Synkaeon" />
+      <h1></h1>
+      <p></p>
+      <a
+        style="display: inline-block; margin-top: 30px"
+        href="https://t.me/Synkaeon"
+        >Telegram ↗</a
+      >
+    </main>
+    <script>
+      document.documentElement.lang = lang;
+      const text = {
+        ru: [
+          "Технические работы",
+          "Сайт и загрузки временно недоступны. Попробуйте позже.",
+        ],
+        en: [
+          "Under maintenance",
+          "The website and downloads are temporarily unavailable. Please try again later.",
+        ],
+        fr: [
+          "Maintenance en cours",
+          "Le site et les téléchargements sont temporairement indisponibles. Réessayez plus tard.",
+        ],
+        de: [
+          "Wartungsarbeiten",
+          "Die Website und die Downloads sind vorübergehend nicht verfügbar. Bitte versuche es später erneut.",
+        ],
+      }[lang];
+      document.querySelector("h1").textContent = text[0];
+      document.querySelector("p").textContent = text[1];
+    </script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "marble": {
+    "id": "6jRp3Pwm",
+    "name": "Synkaeon-17.0-20261228-marble-1.0-Official.zip",
+    "size": 3393181810,
+    "hash_sha256": "f6f6cc52901638bd9f94c0a13e766daee50499a48900b183f08d9528bb8b3731"
+  },
+  "myron": {
+    "id": "bXibaMc8",
+    "name": "Synkaeon-17.0-20261228-myron-1.0-Official.zip",
+    "size": 5849096203,
+    "hash_sha256": "4917be8ae686fd9434eb41ebf8dcf6d601eb0a101f5678105dfc64b290aeeeca"
+  },
+  "mumba": {
+    "id": "GTS35dnb",
+    "name": "Synkaeon-17.0-20261228-mumba-1.0-Official.zip",
+    "size": 3122887037,
+    "hash_sha256": "e3091efd7a1a3d58653260e99031327d669a72956e4572b7b831e2d55eaab9fa"
+  }
+}

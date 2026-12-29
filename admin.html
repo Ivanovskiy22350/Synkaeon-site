@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Synkaeon · Управление</title>
+    <link rel="icon" href="/assets/synkaeon.png" />
+    <link rel="stylesheet" href="/admin.css" />
+    <script defer src="/admin.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="/"><img src="/assets/s.svg" alt="Synkaeon" /></a
+        ><button id="logout" hidden>Выйти ↗</button>
+      </nav>
+      <form id="login" hidden>
+        <small>ADMIN / SYNKAEON</small>
+        <h1>Вход в панель</h1>
+        <label for="key">Ключ администратора</label
+        ><input
+          id="key"
+          type="password"
+          required
+          autocomplete="current-password"
+        /><button>Войти →</button>
+      </form>
+      <p id="notice" role="status">Загрузка…</p>
+      <div id="dash" hidden>
+        <header>
+          <h1>Обзор сайта</h1>
+          <button id="reload">Обновить ↻</button>
+        </header>
+        <section class="grid">
+          <div class="card">
+            <small>01 / САЙТ</small>
+            <div class="row">
+              <h2>Технические работы</h2>
+              <button
+                role="switch"
+                aria-label="Технические работы"
+                id="maintenance"
+              ></button>
+            </div>
+            <p id="status"></p>
+          </div>
+          <div class="card">
+            <small>02 / ПРОШИВКИ</small>
+            <h2>Источник скачивания</h2>
+            <div class="options">
+              <button id="disk">Яндекс Диск</button
+              ><button id="direct">Прямые ссылки</button>
+            </div>
+            <p id="hint"></p>
+          </div>
+        </section>
+        <section class="card">
+          <div class="row">
+            <h2>Новые релизы</h2>
+            <button id="newRelease">＋ Добавить</button>
+          </div>
+          <p id="empty">
+            Добавьте ссылки на новый архив. Опубликованные релизы появятся в
+            разделе устройств.
+          </p>
+          <div id="releases"></div>
+          <form id="editor" hidden>
+            <input type="hidden" name="id" />
+            <div class="fields">
+              <label
+                >Модель устройства<input
+                  name="name"
+                  required
+                  maxlength="96"
+                  placeholder="POCO F5"
+              /></label>
+              <label
+                >Кодовое имя<input
+                  name="code"
+                  required
+                  maxlength="48"
+                  pattern="[a-zA-Z0-9_\-]+"
+                  placeholder="marble"
+              /></label>
+              <label
+                >Версия Synkaeon<input
+                  name="version"
+                  required
+                  maxlength="32"
+                  placeholder="1.1"
+              /></label>
+              <label
+                >Версия Android<input
+                  name="android"
+                  required
+                  maxlength="32"
+                  placeholder="17"
+              /></label>
+              <label
+                >Дата выпуска<input type="date" name="date" required
+              /></label>
+              <label
+                >Размер в ГБ<input
+                  type="number"
+                  step="any"
+                  min="0.001"
+                  max="1000"
+                  name="size"
+                  required
+                  placeholder="3.16"
+              /></label>
+            </div>
+            <label
+              >Прямая ссылка на архив<input
+                type="url"
+                name="direct"
+                maxlength="1800"
+                placeholder="https://…"
+            /></label>
+            <label
+              >Публичная ссылка на Яндекс Диске<input
+                type="url"
+                name="disk"
+                maxlength="1800"
+                placeholder="https://disk.yandex.ru/d/…"
+            /></label>
+            <label
+              >Описание релиза по ссылке (необязательно)<input
+                type="url"
+                name="notes"
+                maxlength="1800"
+                placeholder="https://…"
+            /></label>
+            <label
+              ><input name="apps" type="checkbox" /> Включены Google Apps</label
+            >
+            <label
+              ><input name="published" type="checkbox" /> Опубликовать на
+              сайте</label
+            >
+            <p>
+              Укажите хотя бы одну ссылку на архив. Если указана только одна,
+              она работает в обоих режимах. Снимите отметку публикации, чтобы
+              скрыть релиз.
+            </p>
+            <div class="row">
+              <button id="cancel" type="button">Отмена</button
+              ><button type="submit">Сохранить</button>
+            </div>
+          </form>
+        </section>
+        <header>
+          <h2>Статистика</h2>
+          <select id="period" aria-label="Период">
+            <option value="1">Сегодня</option>
+            <option value="7" selected>7 дней</option>
+            <option value="30">30 дней</option>
+          </select>
+        </header>
+        <div id="counts"></div>
+        <section class="card">
+          <div class="row">
+            <h2>Просмотры по дням</h2>
+            <small>UTC</small>
+          </div>
+          <div id="chart"></div>
+          <div id="axis" class="row"></div>
+        </section>
+        <section class="card">
+          <div class="row">
+            <h2>Сборки</h2>
+            <a
+              id="folder"
+              href="https://disk.yandex.ru/d/4D0EzENZ_50gvg"
+              target="_blank"
+              rel="noreferrer"
+              >Папка на Диске ↗</a
+            >
+          </div>
+          <div class="device">
+            <small>Устройство</small><small>Копия</small><small>Нажатия</small>
+          </div>
+          <div id="rows"></div>
+        </section>
+        <p>
+          Просмотры включают повторные открытия сайта. Нажатия на скачивание
+          учитываются при перенаправлении и не подтверждают завершение загрузки.
+          Статистика собирается с момента запуска панели.
+        </p>
+      </div>
+    </main>
+  </body>
+</html>
